@@ -1,0 +1,156 @@
+/* ===== CSS VARIABLES (2025 Palette from PDF) ===== */
+:root {
+  --mocha-mousse: #A5856F;   /* Stability */
+  --ethereal-blue: #A0D4E0;  /* Trust */
+  --moonlit-grey: #F2F0EA;   /* Refinement */
+  --text-dark: #2c2c2c;
+  --white: #ffffff;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BASE — MOBILE FIRST ===== */
+body {
+  font-family: 'Roboto', sans-serif;
+  color: var(--text-dark);
+  background-color: var(--moonlit-grey);
+  line-height: 1.6;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1, h2, h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+
+/* Fluid typography using clamp() as required by PDF */
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
+
+/* ===== NAV — FLEXBOX ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  min-height: 60px; /* Nav Container 60px from PDF */
+}
+
+.logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--mocha-mousse);
+}
+
+.nav-links {
+  display: none; /* Hidden on mobile */
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--mocha-mousse); }
+
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 360px; /* Hero Section 360px from PDF */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, var(--ethereal-blue), var(--moonlit-grey));
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.8rem 2rem;
+  background-color: var(--mocha-mousse);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.btn:hover { opacity: 0.85; }
+
+/* ===== CONTENT SECTIONS ===== */
+section {
+  padding: 3rem 1.5rem;
+}
+
+/* ===== CARDS — CSS GRID (single column mobile) ===== */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* single column on mobile */
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  border-top: 4px solid var(--mocha-mousse);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 2rem;
+  background-color: var(--text-dark);
+  color: var(--white);
+  margin-top: 20px; /* Margin 20px from PDF */
+}
+
+/* ===== RESPONSIVE — TABLET (768px) ===== */
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex;
+  }
+  .menu-toggle {
+    display: none;
+  }
+  .content-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===== RESPONSIVE — DESKTOP (1024px) ===== */
+@media (min-width: 1024px) {
+  .content-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  section {
+    padding: 4rem 3rem;
+  }
+}
